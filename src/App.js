@@ -1,5 +1,7 @@
 import React, { useState } from 'react'
 import "./App.css";
+import TodoForm from './components/TodoForm';
+import TodoList from './components/TodoList';
 
 const App = () => {
 
@@ -42,37 +44,24 @@ const App = () => {
     setEditId(id);
   }
 
-
   return (
   <div className='App'>
-    
     <div className='container'>
       <h1>Todo List App</h1>
-      <form 
-        className='todoform' onSubmit={handleSumbit}> 
-          <input type='text' 
-          value={todo}
-          onChange={(e) => setTodo(e.target.value)} />
-          <button type='submit'>{editId ? "Edit" : "Go"}</button>
-      </form>
 
-      <ul className='alltodos'>
+      <TodoForm
+        handleSumbit = {handleSumbit}
+        todo = {todo}
+        editId = {editId}
+        setTodo = {setTodo}
+      />
 
-        {todos.map((t) => (
-          <li className='singletodo'>
-            <span className='todoText'>{t.todo}</span> 
-            <button onClick={() => handleEdit(t.id)}>Edit</button>
-            <button onClick={() => handdleDelete(t.id)}>Delete</button>
-          </li>
-          ))}
-      </ul>
-      {/* <ul>
-        <li>
-          <span>Learn React</span> 
-        <button>Edit</button>
-        <button>Delete</button>
-        </li>
-      </ul> */}
+      <TodoList
+        todos = {todos}
+        handleEdit = {handleEdit}
+        handdleDelete = {handdleDelete}
+      />
+      
     </div>    
   </div>
   )
